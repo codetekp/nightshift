@@ -1,0 +1,14 @@
+services:
+  nightshift-db:
+    image: postgres:16
+    container_name: nightshift-db
+    environment:
+      POSTGRES_USER: nightshift
+      POSTGRES_PASSWORD: nightshift
+      POSTGRES_DB: nightshift
+    ports:
+      - "5433:5432"
+    volumes:
+      - nightshift-pgdata:/var/lib/postgresql/data
+volumes:
+  nightshift-pgdata:
